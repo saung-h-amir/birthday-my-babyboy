@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT 21 // JOAZ OVERTIME PROTOCOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-lock">
+  <!-- Decorative Party Layers (Active & Rich in Celebration Mode, Subtle Glow Early) -->
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="bunting-layer" id="buntingLayer" aria-hidden="true"></div>
+  <div class="balloons-layer" id="balloonsLayer" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Smooth Celebration Unlock Transition Banner -->
+  <div id="celebrationUnlockOverlay" class="celebration-unlock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="unlockOverlayTitle">
+    <div class="unlock-banner-card">
+      <span class="unlock-pill">● BUZZER BEATER // 14 DESEMBER</span>
+      <h2 id="unlockOverlayTitle" class="unlock-title">LEVEL 21 CELEBRATION UNLOCKED</h2>
+      <p class="unlock-subtitle">
+        Selamat ulang tahun ke-21, <strong>Boaz Jonathan Zoe</strong>! Semua tantangan beres—sekarang waktunya masuk ke pesta dari awal secara berurutan.
+      </p>
+      <div class="unlock-trail" aria-hidden="true">
+        <span>🎂 Kue 21</span>
+        <span>→</span>
+        <span>🎬 Video</span>
+        <span>→</span>
+        <span>🎮 6 Games</span>
+        <span>→</span>
+        <span>💌 Surat Cinta</span>
+      </div>
+      <div class="unlock-progress-track" aria-hidden="true">
+        <div class="unlock-progress-fill" id="unlockProgressFill"></div>
+      </div>
+      <button id="enterCelebrationNowBtn" class="btn-secondary unlock-skip-btn" type="button">
+        Masuk ke Pesta Sekarang →
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music / Sound Controller -->
+  <aside class="audio-dock" aria-label="Kontrol Audio">
+    <button id="audioToggleBtn" class="audio-btn" type="button" title="Putar / Jeda Lagu">
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="audio-meta">
+        <strong id="audioTrackTitle">Honeybee — Olivia Rodrigo</strong>
+        <small id="audioStatusText">Tap untuk aktifkan backsound</small>
+      </span>
+    </button>
+    <button id="confettiBurstBtn" class="mini-fx-btn" type="button" title="Ledakan Confetti">
+      🎉 Burst
+    </button>
+    <audio id="bgMusic" src="assets/honeybee.mp3" loop preload="auto"></audio>
+    <audio id="fireworkAudio" src="assets/fireworks.mp3" preload="auto"></audio>
+  </aside>
+
+  <!-- ACT 1: SHOT CLOCK ULTIMATUM LOCK SCREEN -->
+  <main class="container">
+    <section id="act1" class="act active" aria-labelledby="lockTitle">
+      <div class="glass-card lock-card">
+        <div class="top-status-bar">
+          <span class="badge-alert">● PRIORITY LOCK // 14 DESEMBER</span>
+          <div class="shot-clock-box">
+            <span class="mono-label">SHOT CLOCK</span>
+            <strong id="shotClock">24.0s</strong>
+          </div>
+        </div>
+
+        <p class="mono-tag">TARGET: BOAZ JONATHAN ZOE (MY HONEYBEE) — LEVEL 21</p>
+        <h1 id="lockTitle" class="hero-title">
+          ULTIMATUM ULANG TAHUN <span class="grad-text">LEVEL 21</span>
+        </h1>
+
+        <p class="lead-copy">
+          Sistem mendeteksi bahwa pada <strong>14 Desember</strong>, <strong>Kamu</strong> resmi naik ke usia <strong>21 tahun</strong>.
+          Akses kado, perayaan meriah, surat cinta, dan status prioritas tahun ini sedang dikunci sementara.
+        </p>
+
+        <div class="ultimatum-box">
+          <p class="mono-label">PERINGATAN RESMI DARI FEFE</p>
+          <p>
+            Kamu nggak boleh kabur, nggak boleh gengsi, dan nggak boleh sok sibuk di hari ulang tahunmu sendiri.
+            Selesaikan semua tantangan dan tanda tangani kontrak kamu sebelum perayaan meledak!
+          </p>
+        </div>
+
+        <div class="lock-actions">
+          <button id="acceptUltimatumBtn" class="btn-primary" type="button">
+            🔥 Terima Tantangan &amp; Nyalakan Audio
+          </button>
+          <button id="dodgeDeclineBtn" class="btn-ghost" type="button">
+            Tolak Ultimatum
+          </button>
+        </div>
+        <p id="dodgeFeedback" class="dodge-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ACT 2: BASKET MINI-GAME, CONTRACT & OBLIGATORY PROMISES, IRL QUIZ -->
+    <section id="act2" class="act" aria-label="Tahap Tantangan dan Kontrak">
+      <div class="stage-progress-wrap">
+        <div class="stage-pills">
+          <span class="stage-pill active" id="pillStage1">01 // Clutch Free Throw</span>
+          <span class="stage-pill" id="pillStage2">02 // Kontrak &amp; Janji Wajib</span>
+          <span class="stage-pill" id="pillStage3">03 // Quiz Fakta Kita</span>
+        </div>
+      </div>
+
+      <!-- STAGE 1: BASKETBALL FREE THROW -->
+      <div id="stage1" class="glass-card stage-panel active">
+        <div class="section-head">
+          <span class="eyebrow">STAGE 01 // COURT CHALLENGE</span>
+          <h2>Masukkan 1 Clutch Shot ke Ring Basket</h2>
+          <p>Tahan lalu lepaskan tombol <strong>LEMPAR BOLA</strong> saat bar berada di zona <strong>SWISH</strong> biar dapat akses foto pertama kita.</p>
+        </div>
+
+        <div class="court-arena">
+          <div class="court-lines" aria-hidden="true"></div>
+          <div class="hoop-assembly" id="hoopAssembly">
+            <div class="backboard"></div>
+            <div class="rim"></div>
+            <div class="net"></div>
+          </div>
+          <div class="basketball" id="basketball" aria-label="Bola Basket">🏀</div>
+          <div id="shotCallout" class="shot-callout">SIAP BIDIK!</div>
+        </div>
+
+        <div class="power-meter-box">
+          <div class="power-labels">
+            <span>AIRBALL</span>
+            <span class="sweet-label">★ SWISH ZONE ★</span>
+            <span>OVERPOWER</span>
+          </div>
+          <div class="power-track">
+            <div class="sweet-spot" aria-hidden="true"></div>
+            <div class="power-fill" id="powerFill"></div>
+          </div>
+        </div>
+
+        <div class="stage-cta-row">
+          <button id="throwBallBtn" class="btn-primary" type="button">
+            🏀 Tahan &amp; Lepaskan untuk Lempar
+          </button>
+          <button id="nextAfterStage1Btn" class="btn-secondary hidden" type="button">
+            Lanjut ke Kontrak Level 21 →
+          </button>
+        </div>
+
+        <div id="rewardStage1" class="reward-card hidden">
+          <span class="reward-badge">UNLOCKED // COUPLE PHOTO #01</span>
+          <div id="photoSlot1" class="photo-frame" data-src="assets/couple-1.jpg" data-label="Couple Photo #01"></div>
+          <p class="reward-caption">Clutch shot masuk! Ini foto pembuka buat kamu sebelum masuk ke kontrak resmi usia 21.</p>
+        </div>
+      </div>
+
+      <!-- STAGE 2: CONTRACT + MANDATORY PROMISES -->
+      <div id="stage2" class="glass-card stage-panel">
+        <div class="section-head">
+          <span class="eyebrow">STAGE 02 // OFFICIAL SCOUTING &amp; LOVE CONTRACT</span>
+          <h2>Kontrak Level 21 &amp; Janji Wajib my Honeybee</h2>
+          <p>Baca pasal-pasal ultimatumnya, atur level kesiapanmu, lalu <strong>wajib centang semua 4 janji</strong> di bawah biar bisa lanjut.</p>
+        </div>
+
+        <div class="pasal-grid">
+          <article class="pasal-card">
+            <span class="pasal-num">PASAL 01</span>
+            <h3>Dilarang Keras Merasa Sendirian</h3>
+            <p>Di hari ulang tahun ke-21 ini dan seterusnya, kamu punya aku yang selalu peduli dan bangga sama kamu.</p>
+          </article>
+          <article class="pasal-card">
+            <span class="pasal-num">PASAL 02</span>
+            <h3>Wajib Kabar &amp; Jaga Diri</h3>
+            <p>Kalau lagi capek, pusing, atau banyak pikiran, jangan dipendem sendirian—cerita ke aku ya, Sayang.</p>
+          </article>
+          <article class="pasal-card">
+            <span class="pasal-num">PASAL 03</span>
+            <h3>Tahun Ini Bahagia Naik Level</h3>
+            <p>Jatah senyum, rezeki, dan ketenangan kamu di umur 21 harus jauh lebih banyak dari tahun-tahun sebelumnya.</p>
+          </article>
+        </div>
+
+        <div class="readiness-box">
+          <div class="readiness-top">
+            <label for="readinessSlider">Tingkat kesiapan kamu di umur 21:</label>
+            <strong id="readinessValue">75% — Siap Jadi MVP</strong>
+          </div>
+          <input id="readinessSlider" type="range" min="10" max="100" value="75" />
+        </div>
+
+
+
+        <div class="promises-box">
+          <h3>🔒 Janji Wajib Joaz (Centang Semua — Tidak Boleh Terlewat!)</h3>
+          <p class="small-muted">Tombol lanjut akan terbuka otomatis setelah keempat janji ini kamu pilih semua.</p>
+
+          <label class="promise-item">
+            <input type="checkbox" class="mandatory-promise" />
+            <span>Janji <strong>jangan berhenti sayang dan cinta aku</strong>.</span>
+          </label>
+          <label class="promise-item">
+            <input type="checkbox" class="mandatory-promise" />
+            <span>Janji <strong>jangan ninggalin aku</strong>.</span>
+          </label>
+          <label class="promise-item">
+            <input type="checkbox" class="mandatory-promise" />
+            <span>Janji <strong>kalau sudah berhasil nanti, wanita kamu tetap aku</strong>.</span>
+          </label>
+          <label class="promise-item">
+            <input type="checkbox" class="mandatory-promise" />
+            <span>Janji <strong>jadikan aku tujuanmu</strong>.</span>
+          </label>
+
+          <p id="promiseWarning" class="warning-text" aria-live="polite">
+            Eits! Masih ada janji yang belum dicentang. Pilih semuanya dulu ya, Sayangku!
+          </p>
+        </div>
+
+        <div class="stage-cta-row">
+          <button id="submitPromisesBtn" class="btn-primary" type="button" disabled>
+            Sahkan Kontrak &amp; Buka Foto #02 →
+          </button>
+        </div>
+
+        <div id="rewardStage2" class="reward-card hidden">
+          <span class="reward-badge">CONTRACT SIGNED // COUPLE PHOTO #02</span>
+          <div id="photoSlot2" class="photo-frame" data-src="assets/couple-2.jpg" data-label="Couple Photo #02"></div>
+          <p class="reward-caption">Kontrak sah! Sekarang buktiin ingatan kamu soal fakta kita berdua di Stage 03.</p>
+          <button id="goToStage3Btn" class="btn-secondary" type="button">
+            Masuk ke Quiz Fakta Kita →
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 3: 3 IRL QUESTIONS QUIZ -->
+      <div id="stage3" class="glass-card stage-panel">
+        <div class="section-head">
+          <span class="eyebrow">STAGE 03 // IRL MEMORY CHECK</span>
+          <h2>3 Pertanyaan Wajib Benar Buat Kita</h2>
+          <p>Jawab ketiganya biar perayaan Level 21 meledak. Sejak <strong>6 November 2025</strong>, masa kamu lupa?</p>
+        </div>
+
+        <div id="quizContainer" class="quiz-stack"></div>
+
+        <div id="rewardStage3" class="reward-card hidden">
+          <span class="reward-badge">ALL 3 PASSED // COUPLE PHOTO #03</span>
+          <div id="photoSlot3" class="photo-frame" data-src="assets/couple-3.jpg" data-label="Couple Photo #03"></div>
+          <p class="reward-caption">Lulus ujian IRL! Bersiap ya, perayaan ulang tahun ke-21 paling meriah sebentar lagi pecah!</p>
+          <button id="unlockCelebrationBtn" class="btn-primary glow-pulse" type="button">
+            🎆 BUZZER BEATER! MULAI PESTA LEVEL 21 🎆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELEBRATION ACTS (ACT 3 TO ACT 6 — UNLOCKED AFTER STAGE 3) -->
+    <div id="celebrationSuite" class="celebration-suite hidden">
+      <nav class="celebration-nav" aria-label="Navigasi Perayaan Level 21">
+        <a class="celeb-nav-link" href="#celebrationIntro">✨ Pembuka</a>
+        <a class="celeb-nav-link" href="#grandCakeSection">🎂 Kue 21</a>
+        <a class="celeb-nav-link" href="#specialVideoSection">🎬 Video Spesial</a>
+        <a class="celeb-nav-link" href="#sixGamesSuite">🎮 6 Games</a>
+        <a class="celeb-nav-link" href="#act3">📸 Memories</a>
+        <a class="celeb-nav-link" href="#act4">👶 Throwback</a>
+        <a class="celeb-nav-link" href="#act5">👟 Sneakers</a>
+        <a class="celeb-nav-link" href="#act6">💌 Surat &amp; Rating</a>
+      </nav>
+
+      <!-- PEMBUKA PERAYAAN LEVEL 21 (URUTAN ALUR JELAS, TIDAK KE-SKIP) -->
+      <section id="celebrationIntro" class="glass-card section-block celebration-opening-card">
+        <div class="opening-badge-row">
+          <span class="eyebrow">LEVEL 21 CELEBRATION UNLOCKED // 14 DESEMBER</span>
+          <span class="opening-status-pill">🎉 Pesta Resmi Dimulai</span>
+        </div>
+        <h2 class="celebration-heading">Selamat Ulang Tahun Ke-21, my Honeybee! 🎂</h2>
+        <p class="lead-copy">
+          Buzzer beater masuk sempurna! Sekarang ikuti rangkaian perayaanmu secara berurutan dari awal—mulai dari tiup lilin kue besar,
+          video spesial, 6 mini-game seru, sampai memories, throwback, sneakers, dan surat cinta dari Fe.
+        </p>
+        <div class="celebration-roadmap" aria-label="Urutan Rangkaian Perayaan">
+          <a class="roadmap-chip" href="#grandCakeSection"><span>01</span> Kue &amp; Tiup Lilin</a>
+          <a class="roadmap-chip" href="#specialVideoSection"><span>02</span> Video Spesial</a>
+          <a class="roadmap-chip" href="#sixGamesSuite"><span>03</span> 6 Mini-Games</a>
+          <a class="roadmap-chip" href="#act3"><span>04</span> Memories</a>
+          <a class="roadmap-chip" href="#act4"><span>05</span> Throwback</a>
+          <a class="roadmap-chip" href="#act5"><span>06</span> Sneaker Drop</a>
+          <a class="roadmap-chip" href="#act6"><span>07</span> Surat &amp; Kado</a>
+        </div>
+      </section>
+
+      <!-- KUE ULANG TAHUN BESAR + PART KHUSUS TIUP LILIN LEVEL 21 -->
+      <section id="grandCakeSection" class="glass-card section-block grand-cake-section">
+  <div class="section-head">
+    <span class="eyebrow">BIRTHDAY CENTERPIECE // 14 DESEMBER</span>
+    <h2>Kue Ulang Tahun Level 21 Buat my Babyboy</h2>
+    <p>Make a wish dulu sebelum meniup lilin besar di ulang tahunmu yang ke-21.</p>
+  </div>
+
+  <div class="big-cake-arena">
+    <div class="big-cake" id="bigCake">
+      <div class="big-candle-wrap">
+        <div class="big-candle">
+          <span class="big-flame lit" id="bigCandleFlame" title="Klik atau tiup lilinnya"></span>
+        </div>
+        <span class="candle-num-tag">21</span>
+      </div>
+      <div class="tier tier-top"><span>HAPPY BIRTHDAY SAYANG</span></div>
+      <div class="tier tier-mid"><span>BOAZ JONATHAN ZOE</span></div>
+      <div class="tier tier-base"><span>LEVEL 21 • 14 DESEMBER</span></div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <div class="blow-candle-panel">
+      <span class="pill-tag">🕯️ PART KHUSUS TIUP LILIN</span>
+      <h3>Waktunya Tiup Lilin &amp; Kirim Doa</h3>
+      <p id="bigCakeMessage">
+        Lilin ulang tahun ke-21 masih menyala terang. Tekan <strong>Tiup Lilin Sekarang</strong> atau pakai <strong>Tiup Lewat Mic</strong>!
+      </p>
+      <div class="blow-actions">
+        <button id="bigBlowBtn" class="btn-primary" type="button">🌬️ Tiup Lilin Sekarang</button>
+        <button id="bigMicBtn" class="btn-ghost" type="button">🎙️ Tiup Lewat Mic</button>
+        <button id="bigRelightBtn" class="btn-secondary hidden" type="button">🔥 Nyalakan Lilin Lagi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI LOOP CLIP: 21ST BIRTHDAY MOOD -->
+<section id="miniLoopSection" class="glass-card section-block mini-loop-section">
+  <div class="section-head">
+    <span class="eyebrow">MOOD LOOP // 14 DESEMBER</span>
+    <h2>Vibes Level 21 Buat Sayangku</h2>
+    <p>Klip pendek yang muter terus biar suasananya makin hidup di hari ulang tahunmu.</p>
+  </div>
+
+  <div class="mini-loop-frame">
+    <video
+      id="birthdayLoopVideo"
+      class="loop-video-el"
+      src="assets/loop-mood.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+    ></video>
+    <div class="mini-loop-overlay">
+      <span class="loop-badge">● LOOPING • LEVEL 21</span>
+      <button id="toggleLoopSoundBtn" class="loop-sound-btn" type="button">
+        🔇 Nyalakan Suara Klip
+      </button>
+    </div>
+  </div>
+</section>
+
+      <!-- PART BARU: VIDEO SPESIAL ULANG TAHUN -->
+      <section id="specialVideoSection" class="glass-card section-block special-video-section">
+        <div class="section-head">
+          <span class="eyebrow">SPECIAL REEL // EXCLUSIVE FOOTAGE</span>
+          <h2>Video Spesial Buat my Honeybee di Hari Ulang Tahun</h2>
+          <p>Satu video spesial dari aku buat kamu—tonton sampai habis ya, my Honeybee.</p>
+        </div>
+
+        <div class="video-reel-box">
+          <div class="video-stage" id="videoStage">
+            <video id="specialBirthdayVideo" class="special-video-player" controls playsinline preload="metadata" poster="assets/couple-4.jpg">
+              <source src="assets/special-joaz.mp4" type="video/mp4" />
+              Browser kamu belum mendukung pemutar video HTML5 untuk memutar <code>assets/special-joaz.mp4</code>.
+            </video>
+
+            <div id="videoFallbackNotice" class="video-fallback-notice hidden" role="alert">
+              <span class="video-fallback-icon" aria-hidden="true">🎬</span>
+              <h4>Video Tidak Dapat Diputar Langsung di Browser Ini</h4>
+              <p id="videoFallbackReason">
+                Format atau codec video (<code>assets/special-joaz.mp4</code>, misalnya HEVC/H.265 dari QuickTime/iPhone)
+                belum didukung oleh browser yang kamu pakai atau file video gagal dimuat.
+              </p>
+              <p class="video-fallback-tip">
+                💡 Coba buka lewat browser lain (misalnya <strong>Safari</strong> atau <strong>Microsoft Edge</strong>), atau konversi ke format
+                <strong>MP4 (H.264 / AVC + AAC)</strong> agar bisa diputar mulus di semua browser.
+              </p>
+              <div class="video-fallback-actions">
+                <a class="btn-secondary" href="assets/special-joaz.mp4" target="_blank" rel="noopener">↗ Buka / Unduh Video</a>
+                <button id="videoRetryBtn" class="btn-ghost" type="button">↻ Coba Muat Ulang</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-controls-bar" role="group" aria-label="Kontrol Video Spesial">
+            <div class="video-btn-group">
+              <button id="videoPlayPauseBtn" class="btn-primary video-ctrl-btn" type="button">
+                ▶ Putar Video
+              </button>
+              <button id="videoMuteBtn" class="btn-secondary video-ctrl-btn" type="button" aria-pressed="false">
+                🔊 Suara Nyala
+              </button>
+            </div>
+            <span id="videoStatusBadge" class="video-status-badge">Siap diputar</span>
+          </div>
+
+          <div class="video-reel-caption">
+            <strong>🎬 Director’s Cut — 14 Desember</strong>
+            <p>SPECIAL FOR YOU, MY BABYBOY!</p>
+          </div>
+        </div>
+      </section>
+
+<!-- PUSAT 6 GAME & AKSI SERU -->
+<section id="sixGamesSuite" class="glass-card section-block">
+  <div class="section-head">
+    <span class="eyebrow">ARCADE &amp; ACTION HUB // 6 MINI-GAMES</span>
+    <h2>6 Game &amp; Aksi Gokil Buat Level 21</h2>
+    <p>Mainin semuanya biar makin seru—ada aksi tembak ring, jinakin bom drama, tap overdrive, loker afeksi, sampai tahan shot peak!</p>
+  </div>
+
+  <!-- GAME 1: 3-POINT SHOOTOUT / BEAT THE BUZZER -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #01 // 3-POINT SHOOTOUT</span>
+      <span class="mg-stat" id="g1Timer">Waktu: 12.0s</span>
+      <span class="mg-stat" id="g1Score">Skor: 0 / 3 PTS</span>
+    </div>
+    <h3>Cetak 3 Poin Sebelum Buzzer Bunyi!</h3>
+    <p class="small-muted">Klik <strong>Tembak 3-Point</strong> saat penanda bergerak pas di tengah <strong>TARGET ZONE</strong>.</p>
+
+    <div class="shootout-track">
+      <div class="shootout-target" aria-hidden="true"></div>
+      <div class="shootout-marker" id="g1Marker"></div>
+    </div>
+
+    <div class="mg-actions">
+      <button id="g1StartBtn" class="btn-secondary" type="button">▶ Mulai Shootout</button>
+      <button id="g1ShootBtn" class="btn-primary" type="button" disabled>🏀 Tembak 3-Point</button>
+    </div>
+    <p id="g1Status" class="mg-status">Klik Mulai Shootout buat mulai ngejar 3 poin!</p>
+  </div>
+
+  <!-- GAME 2: DEFUSE THE DRAMA BOMB -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #02 // DEFUSE THE DRAMA BOMB</span>
+      <span class="mg-stat" id="g2Timer">Fuse: 8.0s</span>
+    </div>
+    <h3>Jinakin Drama Bomb Pakai Pilihan Paling Dewasa!</h3>
+    <p class="small-muted">Pilih reaksi terbaik pas ada masalah biar bomnya aman dan nggak meledak jadi drama.</p>
+
+    <div class="bomb-choices" id="g2Choices">
+      <button type="button" class="bomb-btn" data-safe="false">💣 Bilang "Udahan / Putus" Aja</button>
+      <button type="button" class="bomb-btn" data-safe="false">🕰️ Datang Telat &amp; Cuek</button>
+      <button type="button" class="bomb-btn" data-safe="true">💜 Ajak Ngobrol Baik &amp; Bujuk Sayang</button>
+      <button type="button" class="bomb-btn" data-safe="false">🙈 Ngilang Nggak Ngabarin</button>
+    </div>
+    <div class="mg-actions">
+      <button id="g2ResetBtn" class="btn-ghost" type="button">↻ Reset Bom</button>
+    </div>
+    <p id="g2Status" class="mg-status">Pilih satu tombol sebelum timer 8 detik habis!</p>
+  </div>
+
+  <!-- GAME 3: TAP FRENZY / BIRTHDAY POWER-UP OVERDRIVE -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #03 // TAP FRENZY OVERDRIVE</span>
+      <span class="mg-stat" id="g3Percent">0%</span>
+    </div>
+    <h3>Tap Secepat Mungkin Buat Isi Birthday Overdrive 100%!</h3>
+    <p class="small-muted">Tiap tap nambah energi &amp; ngeluarin <em>confetti</em>. Penuhin sampai 100% buat picu ledakan perayaan!</p>
+
+    <div class="overdrive-bar">
+      <div class="overdrive-fill" id="g3Fill"></div>
+    </div>
+
+    <div class="mg-actions">
+      <button id="g3TapBtn" class="btn-primary" type="button">⚡ TAP OVERDRIVE!</button>
+      <button id="g3ResetBtn" class="btn-ghost" type="button">↻ Reset Bar</button>
+    </div>
+    <p id="g3Status" class="mg-status">Gas tap terus sampai 100%!</p>
+  </div>
+
+  <!-- GAME 4: STEAL & FAST BREAK (REFLEX TAP) -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #04 // STEAL &amp; FAST BREAK</span>
+      <span class="mg-stat" id="g4Score">Steals: 0 / 5</span>
+    </div>
+    <h3>Fast Break Reflex — Tangkap Bola Sebelum Pindah!</h3>
+    <p class="small-muted">Klik bola 🏀 yang muncul di arena sebanyak <strong>5 kali</strong> secepat kilat.</p>
+
+    <div class="reflex-arena" id="g4Arena">
+      <button id="g4BallBtn" class="reflex-ball hidden" type="button" aria-label="Tangkap Bola">🏀</button>
+      <button id="g4StartBtn" class="btn-secondary" type="button">⚡ Mulai Fast Break</button>
+    </div>
+    <p id="g4Status" class="mg-status">Siap uji refleks kamu, Sayang?</p>
+  </div>
+
+  <!-- GAME 5: LOCKER SURPRISE AFEKSI + SUARA KEMBANG API & CONFETTI MERIAH -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #05 // LOCKER SURPRISE &amp; FIREWORK SOUND</span>
+      <span class="mg-stat" id="g5Count">0 / 5 Terbuka</span>
+    </div>
+    <h3>Buka Loker Bonus Kejutan Manis</h3>
+    <p class="small-muted">
+      Isinya bonus mini surprise: <strong>pelukan</strong>, <strong>ciuman pipi</strong>, <strong>usapan dahi</strong>, <strong>cium tangan</strong>, dan <strong>genggaman tangan</strong>—lengkap sama suara kembang api &amp; <em>confetti</em> meriah!
+    </p>
+
+    <div id="lockerGrid" class="locker-grid"></div>
+    <p id="lockerStatusNote" class="mg-status">Klik loker mana aja buat denger suara kembang api &amp; buka kejutannya!</p>
+  </div>
+
+  <!-- GAME 6: HOLD THE SHOT / HYPE OVERCHARGE -->
+  <div class="mini-game-card">
+    <div class="mg-head">
+      <span class="mg-badge">GAME #06 // HOLD THE SHOT OVERCHARGE</span>
+      <span class="mg-stat" id="g6ChargeLabel">Charge: 0%</span>
+    </div>
+    <h3>Tahan Tombol Sampai Zona Peak (75%–95%) Lalu Lepas!</h3>
+    <p class="small-muted">Jangan kelewatan 100% (overheat) dan jangan terlalu dikit. Pas di zona puncak, lepas buat memicu *hype burst*!</p>
+
+    <div class="hold-track">
+      <div class="hold-peak-zone" aria-hidden="true"></div>
+      <div class="hold-fill" id="g6Fill"></div>
+    </div>
+
+    <div class="mg-actions">
+      <button id="g6HoldBtn" class="btn-primary" type="button">🔥 Tahan Sampai Peak &amp; Lepas</button>
+      <button id="g6ResetBtn" class="btn-ghost" type="button">↻ Coba Lagi</button>
+    </div>
+    <p id="g6Status" class="mg-status">Tekan dan tahan tombolnya sekarang!</p>
+  </div>
+</section>
+
+      <!-- ACT 3: BUZZER BEATER, EXPLOSION, PHOTOBOOTH & CORE MEMORIES -->
+      <section id="act3" class="glass-card section-block">
+        <div class="buzzer-banner">
+          <span class="eyebrow">ACT 03 // BUZZER BEATER UNLOCKED</span>
+          <h2 class="celebration-heading">HAPPY 21ST BIRTHDAY, JOAZ SAYANGKU! 🏀🎂</h2>
+          <p>
+            Lagu <strong>"honeybee"</strong> mengiringi, balon mengudara, rumbai-rumbai berkibar, dan setiap tap di layar
+            bisa meledakkan <em>confetti</em> serta kembang api!
+          </p>
+        </div>
+
+        <div class="split-showcase">
+          <div class="photobooth-box">
+            <span class="pill-tag">📸 PHOTOBOOTH STRIP KENANGAN</span>
+            <div id="photoPhotobooth" class="photo-frame photobooth-frame" data-src="assets/photobooth.jpg" data-label="Photobooth Strip"></div>
+            <p class="caption-note">Bukti sah kita pernah cetak momen seru bareng—simpan terus di kepala ya, Sayang.</p>
+          </div>
+
+          <div class="memories-column">
+            <span class="pill-tag">✨ CORE MEMORIES KITA</span>
+            <div class="timeline-list">
+              <article class="memory-item">
+                <span class="mem-date">6 November 2025 — Awal &amp; Era Backstreet</span>
+                <h4>Ngedate Diem-Diem yang Bikin Deg-Degan</h4>
+                <p>Awal jadian kita yang penuh rasa sembunyi-sembunyi kalau mau nge-date—kucing-kucingan tapi justru bikin tiap detik bareng terasa curian manis yang nggak terlupakan.</p>
+              </article>
+              <article class="memory-item">
+                <span class="mem-date">Momen Acara Mapres</span>
+                <h4>Pertama Kali Foto Berdua</h4>
+                <p>Salah satu ingatan paling nempel: foto berdua pertama kali di acara mapres. Dari potongan momen itu, pelan-pelan cerita kita tumbuh jadi sebesar ini.</p>
+              </article>
+              <article class="memory-item">
+                <span class="mem-date">Camping di Gunung</span>
+                <h4>Saat Kamu Jagain Aku Banget</h4>
+                <p>Di udara dingin dan capeknya naik gunung, kamu jagain aku banget. Rasanya tenang punya cowok yang perhatiannya kerasa nyata pas lagi di alam terbuka.</p>
+              </article>
+              <article class="memory-item">
+                <span class="mem-date">Saat Aku Sakit</span>
+                <h4>Selalu Setia Ngurusin Aku</h4>
+                <p>Pas aku lagi lumpuh dan sakit, kamu setia ngurusin aku. Hal-hal kayak gini yang bikin aku sadar kamu bukan cuma hadir pas lagi enak-enaknya aja.</p>
+              </article>
+            </div>
+            <div class="inside-joke-pill">
+              <span>🤣 Inside Joke Alert:</span> <strong>"Sitim kamu sering gerak-gerak"</strong> — otomatis bikin senyum sendiri tiap keinget!
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-block-title">Koleksi Foto Kita — Bagian I (Foto #04 – #06)</h3>
+        <div class="gallery-grid cols-3">
+          <figure class="media-card">
+            <div id="photoSlot4" class="photo-frame" data-src="assets/couple-4.jpg" data-label="Couple Photo #04"></div>
+            <figcaption>Momen kita di Blok M &amp; sekitar—selalu punya cerita sendiri.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div id="photoSlot5" class="photo-frame" data-src="assets/couple-5.jpg" data-label="Couple Photo #05"></div>
+            <figcaption>Foto berdua pertama kita seolah semesta memang bertujuan menyatukan kita<3.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div id="photoSlot6" class="photo-frame" data-src="assets/couple-6.jpg" data-label="Couple Photo #06"></div>
+            <figcaption>Ada yang lebih indah dari gunung di belakang... yaitu Cinta Kita.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ACT 4: THROWBACK ERA — BABY JOAZ SPEECH + 3 KID JOAZ + 1 KID FEFE -->
+      <section id="act4" class="glass-card section-block">
+        <div class="section-head">
+          <span class="eyebrow">ACT 04 // THROWBACK ARCHIVE</span>
+          <h2>Pidato Kecil untuk my Babyboy &amp; Masa Kecil Kita</h2>
+          <p>Sebelum menjadi cowok 21 tahun yang tinggi, rapi, dan wangi seperti sekarang—semesta sudah menyiapkan ceritanya.</p>
+        </div>
+
+        <!-- Custom Speech Box for Baby Joaz -->
+        <div class="speech-podium">
+          <div class="speech-header">
+            <span class="badge-gold">🎤 PIDATO RESMI DARI FEFE</span>
+            <span>Untuk Kelahiran 14 Desember 2005</span>
+          </div>
+          <blockquote class="speech-quote">
+            “Hadirin sekalian dan seisi semesta... izinkan aku menyampaikan pidato proklamasi hari ini.
+            Pada <strong>14 Desember 2005</strong>, telah lahir seorang Baby Boy Honeybee yang mungkin dulu belum tahu kalau suatu hari
+            bakal bikin aku jatuh cinta sedalam ini, lelaki yang kelak bakal membuat hidupku lebih indah.
+            Lucu ya ngebayangin bayi kecil ini tumbuh jadi Boaz Jonathan Zoe yang sekarang. Dan aku cuma mau bilang ke semesta:
+            <strong>terima kasih banyak, and I’m so glad he’s exist</strong>, karena dari sekian banyak manusia di bumi, dia yang akhirnya
+            terlahir, tumbuh, dan bersamaku sekarang.. sampai seterusnya. Tapi ingat yaa sayang meskipun kamu udah gede,
+            di mataku kamu cuma anak ganteng my sweetest babyboy kesayanganku <3.”
+          </blockquote>
+        </div>
+
+        <div class="throwback-grid">
+          <figure class="media-card spotlight-baby">
+            <span class="mini-ribbon">★ STAR OF THE SPEECH (14 DES 2005)</span>
+            <div id="photoBabyJoaz" class="photo-frame tall-frame" data-src="assets/baby-joaz.jpg" data-label="Baby Joaz"></div>
+            <figcaption><strong>Babyboy:</strong> Calon MVP masa depan yang akhirnya jadi my Honeybee.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div id="photoKidJoaz1" class="photo-frame" data-src="assets/kid-joaz-1.jpg" data-label="Childhood Joaz #1"></div>
+            <figcaption><strong>Masa Kecil Babyboy #1:</strong> Versi bocil sebelum kenal dunia orang dewasa.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div id="photoKidJoaz2" class="photo-frame" data-src="assets/kid-joaz-2.jpg" data-label="Childhood Joaz #2"></div>
+            <figcaption><strong>Masa Kecil Babyboy #2:</strong> Bibit-bibit kegantengan mulai kelihatan.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div id="photoKidFebi" class="photo-frame" data-src="assets/kid-febi.jpg" data-label="Childhood Febi"></div>
+            <figcaption><strong>Masa Kecilku (Fefe):</strong> Bocil yang kelak jadi ceweknya Joaz.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ACT 5: JD COURT / SNEAKER DROP SIMULATOR (8 SHOES) -->
+      <section id="act5" class="glass-card section-block sneaker-store">
+        <div class="store-top">
+          <div>
+            <span class="eyebrow">ACT 05 // JD COURT SNEAKER DROP SIMULATION</span>
+            <h2>Foot Locker Drop Buat my Honeybee</h2>
+            <p>Simulasi etalase sepatu khusus hobi kamu! Klik <strong>Pilih / Add to Bag</strong> buat nyusun *lineup* sepatu favoritmu.</p>
+          </div>
+          <div class="bag-summary" id="bagSummary">
+            <span>🛍️ Selected Bag: <strong id="bagCount">0</strong> / 8 Pairs</span>
+            <small id="bagNames">Belum ada sepatu dipilih</small>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter Sepatu">
+          <button class="filter-btn active" data-filter="all" type="button">All Drops (8)</button>
+          <button class="filter-btn" data-filter="court" type="button">Court &amp; Sporty</button>
+          <button class="filter-btn" data-filter="daily" type="button">Daily &amp; Blok M Fit</button>
+        </div>
+
+        <div id="sneakerGrid" class="sneaker-grid"></div>
+      </section>
+
+      <!-- ACT 6: INTERACTIVE CAKE, 21 REASONS, TOP 5 DISLIKES, EXTENDED LOVE LETTER, NEVER FORGET & RATING -->
+      <section id="act6" class="glass-card section-block">
+        <div class="section-head">
+          <span class="eyebrow">ACT 06 // THE HEART OF LEVEL 21</span>
+          <h2>Kue Ulang Tahun, 21 Alasan, Evaluasi &amp; Surat Cinta</h2>
+        </div>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-stage">
+          <div class="cake-visual" id="cakeVisual">
+            <div class="candle">
+              <div class="flame lit" id="candleFlame" title="Klik atau tiup untuk mematikan lilin"></div>
+            </div>
+            <div class="cake-icing"></div>
+            <div class="cake-tier-top">LEVEL 21</div>
+            <div class="cake-tier-bottom">JOAZ • 14 DESEMBER</div>
+          </div>
+
+          <div class="cake-controls">
+            <h3>Tiup Lilin Ulang Tahun Ke-21 Kamu</h3>
+            <p id="cakeStatus">Lilin lagi menyala! Pejamkan mata sebentar, buat *wish* terbaikmu, lalu tiup lilinnya.</p>
+            <div class="cake-btn-group">
+              <button id="blowCandleBtn" class="btn-primary" type="button">🌬️ Tiup Lilin Sekarang</button>
+              <button id="micBlowBtn" class="btn-ghost" type="button">🎙️ Coba Tiup Lewat Mic</button>
+              <button id="relightCandleBtn" class="btn-secondary hidden" type="button">🔥 Nyalakan Lagi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 21 Reasons Why I Love You -->
+        <div class="reasons-section">
+          <div class="reasons-header">
+            <h3>💜 21 Reasons Why I Love You (Sesuai Usia Ke-21)</h3>
+            <span class="counter-pill" id="reasonCounter">Alasan 1 / 21</span>
+          </div>
+
+          <div class="reason-card-box">
+            <p class="reason-quote" id="reasonText"></p>
+            <div class="reason-actions">
+              <button id="prevReasonBtn" class="btn-ghost" type="button">← Sebelumnya</button>
+              <button id="randomReasonBtn" class="btn-secondary" type="button">🎲 Acak</button>
+              <button id="nextReasonBtn" class="btn-primary" type="button">Alasan Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top 5 Things I Dislike & Hope Changes This Year -->
+        <div class="dislikes-section">
+          <h3>⚡ Top 5 Hal yang Nggak Aku Suka &amp; Semoga Tahun Ini Berubah</h3>
+          <p class="small-muted">Aku taruh ini di sini bukan buat nyalahin, tapi karena aku sayang dan mau hubungan kita makin sehat di usia 21 kamu:</p>
+          <ol class="dislike-list">
+            <li><strong>Suka telat:</strong> Waktu kita berharga banget, Sayang.. semoga tahun ini makin bisa tepat waktu dan menghargai jam yaa.</li>
+            <li><strong>Suka ngatain aku:</strong> Sekesel apapun dan sejengkel apapun kamu sama aku, jangan ngatain akuu pliss hati aku gampang potek.</li>
+            <li><strong>Masih pakai barang-barang dari mantan:</strong> AKUUU SANGATTT BENCIIII SAMA APAPUN YG MENYAGKUT MASALALU KAMU. Mau itu barang, kenangan, pakaian, dll TOLONG BUANG DAN BAKAR sebelum kamu yg aku bakarr!!.</li>
+            <li><strong>Kalau ada masalah kecil, nggak bujuk aku:</strong> Hal kecil kalau dibiarin tanpa dibujuk sering bikin jarak dan bikin masalah kecil jadi gede. So nanti lebih sering bujuk aku ya, dengan lembut dan penuh kasih sayang, aku akan mengerti kok.</li>
+            <li><strong>Kalau lagi berargumen atau ada masalah, selalu bawa kata “udahan/putus”:</strong> Ini yang paling bikin hatiku sakit. Berantem itu wajar, tapi tolong jangan jadikan kata pisah sebagai pelarian tiap ada masalah.</li>
+          </ol>
+        </div>
+
+        <!-- Couple Photos #07 - #10 -->
+        <h3 class="sub-block-title">Koleksi Foto Kita — Bagian II (Foto #07 – #10)</h3>
+        <div class="gallery-grid cols-4">
+          <figure class="media-card">
+            <div id="photoSlot7" class="photo-frame" data-src="assets/couple-7.jpg" data-label="Couple Photo #07"></div>
+            <figcaption>Foto #07 — Salah satu favoritku.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div id="photoSlot8" class="photo-frame" data-src="assets/couple-8.jpg" data-label="Couple Photo #08"></div>
+            <figcaption>Foto #08 — Tetap sama-sama yaaa.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div id="photoSlot9" class="photo-frame" data-src="assets/couple-9.jpg" data-label="Couple Photo #09"></div>
+            <figcaption>Foto #09 — Momen berhargaku.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <div id="photoSlot10" class="photo-frame" data-src="assets/couple-10.jpg" data-label="Couple Photo #10"></div>
+            <figcaption>Foto #10 — Menuju 21 dan seterusnya.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Extended Main Love Letter & Wishes -->
+        <!-- SURAT CINTA UTAMA (TAMPILAN KERTAS SURAT ROMANTIS) -->
+<article class="love-letter-paper romantic-letter-sheet" id="mainLoveLetter">
+  <div class="letter-paper-top-strip" aria-hidden="true"></div>
+  <div class="letter-meta">
+    <span>Untuk Boaz Jonathan Zoe (my Babyboy, Honeybee)</span>
+    <span>14 Desember • Level 21</span>
+  </div>
+  <h3 class="romantic-letter-title">Surat Cinta untuk Usiamu yang ke-21</h3>
+
+  <p>
+    Selamat ulang tahun yang ke-21 ya, Sayangku Babyboy Honeybee. Rasanya baru kemarin kita mulai jalan dari <strong>6 November 2025</strong>,
+    dengan segala cerita backstreet kita yang sembunyi-sembunyi kalau mau nge-date, obrolan di Blok M, sampai suapan Es Pisang Ijo
+    yang selalu jadi salah satu comfort food kita. Waktu jalan cepet banget, dan di tengah semua itu, aku sadar satu hal yang nggak pernah berubah:
+    aku sayang sama kamu. Aku cinta sama kamu dengan segala hal manis yang bikin aku kagum, sekaligus hal-hal yang masih perlu kita benahi bareng.
+  </p>
+
+  <p>
+    Aku mau bilang terima kasih sedalam-dalamnya karena kamu sudah hadir di dunia ini dan masuk ke hidupku.
+    Terima kasih atas segalanya: atas waktu yang kamu kasih, atas perhatian kecil yang kadang kamu lakuin tanpa sadar,
+    atas cara kamu ngurusin aku pas aku sakit, atas penjagaanmu waktu kita camping di gunung, dan atas semua usaha yang sudah kamu taruh buat kita.
+    Hidupku terasa jauh lebih berwarna sejak ada kamu di dalamnya.
+  </p>
+
+  <p>
+    Di usia ke-21 ini, doa dan harapanku buat kamu nggak muluk-muluk, tapi semuanya tulus dari hati terdalamku.
+    Aku berharap kamu tumbuh jadi pribadi yang <strong>lebih disiplin</strong>—baik soal waktu, tanggung jawab, maupun langkah-langkah kecilmu sehari-hari.
+    Aku berdoa semoga kamu <strong>bisa kerja, punya uang yang banyak, dan suatu hari nanti bisa jajanin aku sesekali</strong> (bukan karena materi semata,
+    tapi karena aku bangga lihat kamu bertumbuh dan berhasil). Aku juga berharap kamu <strong>lebih sayang sama aku</strong> dan <strong>lebih mau merawat cinta kita berdua</strong>,
+    karena hubungan yang kuat itu butuh dua orang yang sama-sama mau menyiramnya setiap hari.
+  </p>
+
+  <p>
+    Dan di atas segalanya, yang paling penting buatku: semoga kamu selalu diberi <strong>kesehatan</strong>, <strong>panjang umur</strong>,
+    dan <strong>rezeki yang banyak</strong> serta berkah. Jangan terlalu keras sama dirimu sendiri, tapi jangan juga berhenti melangkah.
+  </p>
+
+  <p class="letter-signoff">
+    Dengan penuh cinta dan doa terbaik,<br />
+    <strong>Fefe</strong> — yang selalu sayang sama kamu.
+  </p>
+</article>
+
+<!-- PART TERSENDIRI: PESAN KHUSUS WAJIB DIKENANG SEPANJANG MASA -->
+<section id="specialRememberSection" class="glass-card section-block unforgettable-section">
+  <div class="section-head">
+    <span class="eyebrow">SPECIAL PART // FOREVER TO REMEMBER</span>
+    <h2>Pesan Khusus: Wajib Kamu Kenang &amp; Ingat Sepanjang Masa</h2>
+  </div>
+  <div class="unforgettable-box standalone-unforgettable">
+    <p>
+      Dengerin aku baik-baik ya, Sayang: <strong>kamu nggak boleh lupain ulang tahunmu yang ke-21 ini</strong>.
+      Dari kado-kado yang aku kasih buat kamu, sampai website surat ini yang aku bikin khusus dengan sepenuh hati—semuanya harus kamu kenang
+      dan kamu ingat sepanjang masa. Jujur, <strong>ini pertama kalinya aku ngerayain ulang tahun seorang cowok</strong>, dan waktu itu adalah kamu,
+      <strong>I feel really glad</strong>. Nggak ada penyesalan sedikit pun buat ngerayain hari spesialmu ini.
+    </p>
+  </div>
+</section>
+
+          <p class="letter-signoff">
+            Dengan penuh cinta dan doa terbaik,<br />
+            <strong>Fefe</strong> — yang selalu sayang sama kamu.
+          </p>
+        </article>
+
+        <!-- Secret Locker & Redeemable Vouchers -->
+        <div class="secret-locker-box">
+          <button id="openSecretLockerBtn" class="btn-secondary" type="button">
+            🔐 Buka Brankas Rahasia &amp; Kupon Hadiah Spesial
+          </button>
+
+          <div id="vouchersPanel" class="vouchers-grid hidden">
+            <article class="voucher-card">
+              <span class="voucher-tag">VOUCHER #01 // COURT DATE</span>
+              <h4>Nemenin Kamu Main Basket</h4>
+              <p>Aku siap nemenin kamu basket! Dan ini janjiku: <strong>aku bakal selalu nemenin prosesmu</strong>, asal kamu juga mau berproses dengan sungguh-sungguh.</p>
+              <button class="claim-btn" type="button">Klaim Kupon</button>
+            </article>
+
+            <article class="voucher-card">
+              <span class="voucher-tag">VOUCHER #02 // BLOK M &amp; KULINER</span>
+              <h4>Es Pisang Ijo &amp; Date Pilihanmu</h4>
+              <p>Satu sesi jalan &amp; jajan enak bareng sesuai request kamu.</p>
+              <button class="claim-btn" type="button">Klaim Kupon</button>
+            </article>
+
+            <article class="voucher-card">
+              <span class="voucher-tag">VOUCHER #03 // PEACE &amp; HUG PASS</span>
+              <h4>Pelukan &amp; Bujukan Spesial Level 21</h4>
+              <p>Hak khusus buat dapetin pelukan hangat.</p>
+              <button class="claim-btn" type="button">Klaim Kupon</button>
+            </article>
+
+            <article class="voucher-card">
+              <span class="voucher-tag">VOUCHER #04 // SURPRISE GIFT</span>
+              <h4>Kado Spesial Ulang Tahun Ke-21</h4>
+              <p>Bisa ditukar langsung sama kado ulang tahun ke-21 dari aku yang wajib kamu simpan sebagai kenangan abadi.</p>
+              <button class="claim-btn" type="button">Klaim Kupon</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Final Website Rating from Joaz -->
+        <div class="rating-box">
+          <h3>⭐ Rating Pengalaman Website Ini dari my Babyboy</h3>
+          <p class="small-muted">Kasih bintang dan reaksi kamu buat website ulang tahun ke-21 ini sebelum ditutup!</p>
+
+          <div class="stars-row" id="starsRow" role="radiogroup" aria-label="Rating 1 sampai 5 bintang">
+            <button class="star-btn" data-rating="1" type="button" aria-label="1 bintang">★</button>
+            <button class="star-btn" data-rating="2" type="button" aria-label="2 bintang">★</button>
+            <button class="star-btn" data-rating="3" type="button" aria-label="3 bintang">★</button>
+            <button class="star-btn" data-rating="4" type="button" aria-label="4 bintang">★</button>
+            <button class="star-btn" data-rating="5" type="button" aria-label="5 bintang">★</button>
+          </div>
+
+          <div class="reaction-chips" id="reactionChips">
+            <button class="chip-btn" data-reaction="Gokil parah, bikin salting &amp; terharu!" type="button">🔥 Gokil parah &amp; terharu!</button>
+            <button class="chip-btn" data-reaction="Nggak bakal aku lupain seumur hidup!" type="button">💜 Nggak bakal dilupain!</button>
+            <button class="chip-btn" data-reaction="Makin sayang sama Fefe!" type="button">🏀 Makin sayang sama Fe!</button>
+          </div>
+
+          <p id="ratingSummary" class="rating-summary" aria-live="polite">
+            Belum ada rating dipilih—klik bintang di atas ya, Sayang!
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
